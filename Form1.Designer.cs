@@ -33,15 +33,17 @@
             Precio = new Label();
             Cantidad = new Label();
             txtNombre = new TextBox();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
-            textBox3 = new TextBox();
+            txtCategoría = new TextBox();
+            txtPrecio = new TextBox();
+            txtCantidad = new TextBox();
             btnMayor = new Button();
             btnMenor = new Button();
             label1 = new Label();
             btnRegistrar = new Button();
-            button1 = new Button();
-            textBox4 = new TextBox();
+            btnBuscar = new Button();
+            txtBuscar = new TextBox();
+            lstProductos = new ListView();
+            btnMostrarTotal = new Button();
             SuspendLayout();
             // 
             // Nombre
@@ -92,27 +94,27 @@
             txtNombre.Size = new Size(241, 27);
             txtNombre.TabIndex = 4;
             // 
-            // textBox1
+            // txtCategoría
             // 
-            textBox1.Location = new Point(127, 272);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(241, 27);
-            textBox1.TabIndex = 5;
+            txtCategoría.Location = new Point(127, 272);
+            txtCategoría.Name = "txtCategoría";
+            txtCategoría.Size = new Size(241, 27);
+            txtCategoría.TabIndex = 5;
             // 
-            // textBox2
+            // txtPrecio
             // 
-            textBox2.Location = new Point(127, 313);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(241, 27);
-            textBox2.TabIndex = 6;
-            textBox2.TextChanged += textBox2_TextChanged;
+            txtPrecio.Location = new Point(127, 313);
+            txtPrecio.Name = "txtPrecio";
+            txtPrecio.Size = new Size(241, 27);
+            txtPrecio.TabIndex = 6;
+            txtPrecio.TextChanged += textBox2_TextChanged;
             // 
-            // textBox3
+            // txtCantidad
             // 
-            textBox3.Location = new Point(127, 354);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(241, 27);
-            textBox3.TabIndex = 7;
+            txtCantidad.Location = new Point(127, 354);
+            txtCantidad.Name = "txtCantidad";
+            txtCantidad.Size = new Size(241, 27);
+            txtCantidad.TabIndex = 7;
             // 
             // btnMayor
             // 
@@ -124,7 +126,7 @@
             btnMayor.TabIndex = 8;
             btnMayor.Text = "De mayor a menor";
             btnMayor.UseVisualStyleBackColor = false;
-            btnMayor.Click += button1_Click;
+            btnMayor.Click += btnMayor_Click;
             // 
             // btnMenor
             // 
@@ -136,7 +138,7 @@
             btnMenor.TabIndex = 9;
             btnMenor.Text = "De menor a mayor";
             btnMenor.UseVisualStyleBackColor = false;
-            btnMenor.Click += button2_Click;
+            btnMenor.Click += btnMenor_Click;
             // 
             // label1
             // 
@@ -153,45 +155,70 @@
             // btnRegistrar
             // 
             btnRegistrar.BackColor = Color.MediumPurple;
-            btnRegistrar.Location = new Point(492, 233);
+            btnRegistrar.Location = new Point(61, 403);
             btnRegistrar.Name = "btnRegistrar";
             btnRegistrar.Size = new Size(214, 29);
             btnRegistrar.TabIndex = 11;
             btnRegistrar.Text = "Registrar";
             btnRegistrar.UseVisualStyleBackColor = false;
-            btnRegistrar.Click += button1_Click_1;
+            btnRegistrar.Click += btnRegistrar_Click_1;
             // 
-            // button1
+            // btnBuscar
             // 
-            button1.Location = new Point(555, 391);
-            button1.Name = "button1";
-            button1.Size = new Size(94, 29);
-            button1.TabIndex = 12;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
+            btnBuscar.BackColor = Color.MidnightBlue;
+            btnBuscar.BackgroundImageLayout = ImageLayout.Zoom;
+            btnBuscar.ForeColor = Color.SkyBlue;
+            btnBuscar.Location = new Point(546, 272);
+            btnBuscar.Name = "btnBuscar";
+            btnBuscar.Size = new Size(94, 29);
+            btnBuscar.TabIndex = 12;
+            btnBuscar.Text = "BUSCAR";
+            btnBuscar.UseVisualStyleBackColor = false;
+            btnBuscar.Click += btnBuscar_Click_2;
             // 
-            // textBox4
+            // txtBuscar
             // 
-            textBox4.Location = new Point(478, 351);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(241, 27);
-            textBox4.TabIndex = 13;
-            textBox4.TextChanged += textBox4_TextChanged;
+            txtBuscar.Location = new Point(471, 233);
+            txtBuscar.Name = "txtBuscar";
+            txtBuscar.Size = new Size(241, 27);
+            txtBuscar.TabIndex = 13;
+            txtBuscar.TextChanged += textBox4_TextChanged;
+            // 
+            // lstProductos
+            // 
+            lstProductos.Location = new Point(13, 34);
+            lstProductos.Name = "lstProductos";
+            lstProductos.Size = new Size(721, 171);
+            lstProductos.TabIndex = 14;
+            lstProductos.UseCompatibleStateImageBehavior = false;
+            lstProductos.SelectedIndexChanged += lstProductos_SelectedIndexChanged;
+            // 
+            // btnMostrarTotal
+            // 
+            btnMostrarTotal.Location = new Point(454, 335);
+            btnMostrarTotal.Name = "btnMostrarTotal";
+            btnMostrarTotal.Size = new Size(279, 29);
+            btnMostrarTotal.TabIndex = 15;
+            btnMostrarTotal.Text = "Mostrar Total de Productos";
+            btnMostrarTotal.UseVisualStyleBackColor = true;
+            btnMostrarTotal.Click += btnMostrarTotal_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(777, 512);
-            Controls.Add(textBox4);
-            Controls.Add(button1);
+            Controls.Add(btnMostrarTotal);
+            Controls.Add(lstProductos);
+            Controls.Add(txtBuscar);
+            Controls.Add(btnBuscar);
             Controls.Add(btnRegistrar);
             Controls.Add(label1);
             Controls.Add(btnMenor);
             Controls.Add(btnMayor);
-            Controls.Add(textBox3);
-            Controls.Add(textBox2);
-            Controls.Add(textBox1);
+            Controls.Add(txtCantidad);
+            Controls.Add(txtPrecio);
+            Controls.Add(txtCategoría);
             Controls.Add(txtNombre);
             Controls.Add(Cantidad);
             Controls.Add(Precio);
@@ -210,14 +237,16 @@
         private Label Precio;
         private Label Cantidad;
         private TextBox txtNombre;
-        private TextBox textBox1;
-        private TextBox textBox2;
-        private TextBox textBox3;
+        private TextBox txtCategoría;
+        private TextBox txtPrecio;
+        private TextBox txtCantidad;
         private Button btnMayor;
         private Button btnMenor;
         private Label label1;
         private Button btnRegistrar;
-        private Button button1;
-        private TextBox textBox4;
+        private Button btnBuscar;
+        private TextBox txtBuscar;
+        private ListView lstProductos;
+        private Button btnMostrarTotal;
     }
 }
